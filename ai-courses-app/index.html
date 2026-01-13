@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Kursy - Najnowsze Technologie AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">AI Kursy</span>
+            </div>
+            <nav class="nav">
+                <a href="#courses" class="nav-link">Kursy</a>
+                <a href="#" class="nav-link" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="user-section" id="userSection">
+                    <button class="btn btn-outline" id="loginBtn">Zaloguj się</button>
+                </div>
+                <div class="user-logged" id="userLogged" style="display: none;">
+                    <span class="user-points" id="userPoints">0 pkt</span>
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn btn-outline btn-sm" id="logoutBtn">Wyloguj</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">Opanuj Sztuczną Inteligencję</h1>
+            <p class="hero-subtitle">Poznaj najnowsze technologie AI od podstaw. Praktyczne kursy z certyfikatem.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Kursy</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">15</span>
+                    <span class="stat-label">Lekcji</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">150</span>
+                    <span class="stat-label">Punktów do zdobycia</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">Nasze Kursy</h2>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <h2 class="modal-title">Zaloguj się</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="twoj@email.pl" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Hasło</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Zaloguj się</button>
+            </form>
+            <p class="modal-footer-text">
+                Nie masz konta? <a href="#" id="showRegister">Zarejestruj się</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeRegisterModal">&times;</button>
+            <h2 class="modal-title">Zarejestruj się</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Imię</label>
+                    <input type="text" id="regName" placeholder="Jan Kowalski" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="twoj@email.pl" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Hasło</label>
+                    <input type="password" id="regPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Zarejestruj się</button>
+            </form>
+            <p class="modal-footer-text">
+                Masz już konto? <a href="#" id="showLogin">Zaloguj się</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="closeCartModal">&times;</button>
+            <h2 class="modal-title">🛒 Twój Koszyk</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be inserted here -->
+            </div>
+            <div class="cart-empty" id="cartEmpty">
+                <p>Twój koszyk jest pusty</p>
+            </div>
+            <div class="cart-summary" id="cartSummary">
+                <div class="cart-total">
+                    <span>Razem:</span>
+                    <span id="cartTotal">0.00 PLN</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">Przejdź do płatności</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="closeCourseModal">&times;</button>
+            <div id="courseDetail">
+                <!-- Course details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h2 class="modal-title">Zakup zakończony!</h2>
+            <p class="success-message">Dziękujemy za zakup! Możesz teraz rozpocząć naukę i zdobywać punkty.</p>
+            <button class="btn btn-primary" id="closeSuccessModal">Zamknij</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI Kursy. Wszystkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
